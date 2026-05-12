@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AI Customer Support Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <span>AI</span>
+        <h2>SupportHub</h2>
+      </div>
+
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Conversations</a>
+        <a href="#">Tickets</a>
+        <a href="#">Customers</a>
+        <a href="#">AI Suggestions</a>
+        <a href="#">Analytics</a>
+        <a href="#">Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <h4>AI Assistant</h4>
+        <p>82% of replies improved using AI suggestions.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>AI Customer Support Dashboard</h1>
+          <p>Manage support tickets, customer messages, and AI-assisted replies.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <input type="text" id="searchInput" placeholder="Search tickets or customers..." />
+          <button>New Ticket</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <p>Total Tickets</p>
+          <h2>248</h2>
+          <span class="positive">+12% this week</span>
+        </div>
+
+        <div class="stat-card">
+          <p>Open Tickets</p>
+          <h2>64</h2>
+          <span class="warning">Needs attention</span>
+        </div>
+
+        <div class="stat-card">
+          <p>Resolved Today</p>
+          <h2>37</h2>
+          <span class="positive">Good progress</span>
+        </div>
+
+        <div class="stat-card">
+          <p>AI Replies Used</p>
+          <h2>82%</h2>
+          <span class="positive">High adoption</span>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+
+        <div class="panel large-panel">
+          <div class="panel-header">
+            <h2>Recent Conversations</h2>
+            <button class="secondary-btn">View All</button>
+          </div>
+
+          <div class="conversation-list" id="conversationList">
+
+            <div class="conversation" data-name="Ayesha Perera payment confirmation high">
+              <div class="user-icon">A</div>
+              <div>
+                <h4>Ayesha Perera</h4>
+                <p>Issue with payment confirmation</p>
+              </div>
+              <span class="badge high">High</span>
+            </div>
+
+            <div class="conversation" data-name="Rashid Khan account dashboard medium">
+              <div class="user-icon">R</div>
+              <div>
+                <h4>Rashid Khan</h4>
+                <p>Unable to access account dashboard</p>
+              </div>
+              <span class="badge medium">Medium</span>
+            </div>
+
+            <div class="conversation" data-name="Sarah Fernando subscription renewal low">
+              <div class="user-icon">S</div>
+              <div>
+                <h4>Sarah Fernando</h4>
+                <p>Question about subscription renewal</p>
+              </div>
+              <span class="badge low">Low</span>
+            </div>
+
+            <div class="conversation" data-name="Nimal Jayasuriya invoice billing medium">
+              <div class="user-icon">N</div>
+              <div>
+                <h4>Nimal Jayasuriya</h4>
+                <p>Invoice billing clarification</p>
+              </div>
+              <span class="badge medium">Medium</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>AI Reply Suggestion</h2>
+
+          <div class="ai-suggestion">
+            <h4>Suggested Response</h4>
+            <p id="aiText">
+              Hello Ayesha, thank you for contacting us. I understand that you are facing an issue with your payment confirmation. I will check your transaction status and update you shortly.
+            </p>
+          </div>
+
+          <button class="primary-btn" onclick="generateReply()">Generate New Reply</button>
+        </div>
+
+        <div class="panel large-panel">
+          <div class="panel-header">
+            <h2>Ticket Overview</h2>
+            <button class="secondary-btn">Export</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Agent</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>#1021</td>
+                <td>Ayesha Perera</td>
+                <td><span class="badge open">Open</span></td>
+                <td><span class="badge high">High</span></td>
+                <td>Mizna</td>
+              </tr>
+
+              <tr>
+                <td>#1022</td>
+                <td>Rashid Khan</td>
+                <td><span class="badge open">Open</span></td>
+                <td><span class="badge medium">Medium</span></td>
+                <td>Mizna</td>
+              </tr>
+
+              <tr>
+                <td>#1023</td>
+                <td>Sarah Fernando</td>
+                <td><span class="badge resolved">Resolved</span></td>
+                <td><span class="badge low">Low</span></td>
+                <td>Mizna</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Customer Profile</h2>
+
+          <div class="profile">
+            <div class="profile-avatar">A</div>
+            <h3>Ayesha Perera</h3>
+            <p>Premium Customer</p>
+          </div>
+
+          <div class="profile-info">
+            <p><strong>Email:</strong> ayesha@example.com</p>
+            <p><strong>Last Contact:</strong> 10 minutes ago</p>
+            <p><strong>Plan:</strong> Business</p>
+            <p><strong>Tickets:</strong> 06</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Agent Performance</h2>
+
+          <div class="progress-item">
+            <div>
+              <span>Response Time</span>
+              <strong>2.4 min</strong>
+            </div>
+            <div class="progress">
+              <div style="width: 78%;"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div>
+              <span>Customer Satisfaction</span>
+              <strong>94%</strong>
+            </div>
+            <div class="progress">
+              <div style="width: 94%;"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div>
+              <span>Resolved Tickets</span>
+              <strong>186</strong>
+            </div>
+            <div class="progress">
+              <div style="width: 86%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Support Channels</h2>
+
+          <div class="channel">
+            <span>Email</span>
+            <strong>48%</strong>
+          </div>
+
+          <div class="channel">
+            <span>Live Chat</span>
+            <strong>34%</strong>
+          </div>
+
+          <div class="channel">
+            <span>WhatsApp</span>
+            <strong>18%</strong>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
